@@ -1,7 +1,11 @@
 // Ngân hàng câu hỏi môn Toán 6 (Cuối HK I)
 // Nguồn: đề cương trong thư mục Toan (Phần II trắc nghiệm, Phần III tự luận, Đề tham khảo)
-// Câu có hình vẽ trong đề được mô tả bằng chữ.
+// Câu có hình vẽ: thuộc tính figs (hình vẽ lại bằng SVG trong data/figs.js).
 window.SUBJECTS = window.SUBJECTS || [];
+// Hình vẽ lấy từ data/figs.js. H4([...]) gắn nhãn Hình 1, Hình 2, ...
+const F = window.FIG;
+const H4 = (svgs) => svgs.map((svg, i) => ({ label: 'Hình ' + (i + 1), svg }));
+const HINH = ['Hình 1', 'Hình 2', 'Hình 3', 'Hình 4'];
 window.SUBJECTS.push({
   id: 'toan',
   name: 'Toán',
@@ -62,9 +66,11 @@ window.SUBJECTS.push({
     { type: 'mc', part: 'so', topic: 'Câu 8', q: 'Trong các khẳng định sau, khẳng định nào SAI?',
       options: ['−15 chia hết cho 3', '0 chia hết cho −7', '−12 là bội của −4', '−5 chia hết cho 0'], answer: 3, explain: 'Không có phép chia cho 0.' },
     { type: 'mc', part: 'hinh', topic: 'Câu 9', q: 'Hình nào dưới đây có 6 cạnh bằng nhau và 3 đường chéo chính bằng nhau?',
-      options: ['Hình vuông', 'Hình tam giác đều', 'Hình lục giác đều', 'Hình thoi'], answer: 2 },
+      figs: [{ label: 'Hình vuông', svg: F.hinhVuong() }, { label: 'Tam giác đều', svg: F.tamGiacDeu() }, { label: 'Lục giác đều', svg: F.lucGiacDeu() }, { label: 'Hình thoi', svg: F.hinhThoi() }],
+      options: ['Hình vuông', 'Hình tam giác đều', 'Hình lục giác đều', 'Hình thoi'], fixed: true, answer: 2 },
     { type: 'mc', part: 'hinh', topic: 'Câu 10', q: 'Hình nào sau đây KHÔNG có trục đối xứng?',
-      options: ['Hình thang cân', 'Hình bình hành', 'Hình thoi', 'Hình chữ nhật'], answer: 1 },
+      figs: [{ label: 'Hình thang cân', svg: F.thangCan() }, { label: 'Hình bình hành', svg: F.binhHanh() }, { label: 'Hình thoi', svg: F.hinhThoi() }, { label: 'Hình chữ nhật', svg: F.chuNhat() }],
+      options: ['Hình thang cân', 'Hình bình hành', 'Hình thoi', 'Hình chữ nhật'], fixed: true, answer: 1 },
     { type: 'mc', part: 'so', topic: 'Câu 11', q: 'Có bao nhiêu số nguyên âm trong các số sau: 3; −4; 0; −2; −7?',
       options: ['0', '1', '2', '3'], answer: 3, explain: 'Các số nguyên âm: −4; −2; −7 (số 0 không âm, không dương).' },
     { type: 'mc', part: 'so', topic: 'Câu 12', q: 'Trong lũy thừa 5⁶, cơ số và số mũ lần lượt là:',
@@ -77,22 +83,30 @@ window.SUBJECTS.push({
       options: ['150', '−150', '0', '−15'], answer: 1 },
     { type: 'mc', part: 'so', topic: 'Câu 16', q: 'Khẳng định nào sau đây là đúng về tính chia hết trong tập hợp số nguyên?',
       options: ['−18 là bội của 4', '5 là ước của −16', '−4 là ước của 20', '−7 chia hết cho 0'], answer: 2 },
-    { type: 'mc', part: 'hinh', topic: 'Câu 17', q: 'Trong các biển báo giao thông sau, biển nào KHÔNG có trục đối xứng?',
-      options: ['Biển cấm đi ngược chiều (hình tròn có vạch ngang ở giữa)', 'Biển cảnh báo nguy hiểm (tam giác đều có dấu "!")', 'Biển chỉ hướng rẽ (hình tròn có mũi tên gấp khúc rẽ sang một bên)', 'Biển đường một chiều (hình vuông có mũi tên thẳng ở giữa)'], answer: 2 },
-    { type: 'mc', part: 'hinh', topic: 'Câu 18', q: 'Trong các hình ảnh sau, hình nào CÓ trục đối xứng?',
-      options: ['Chong chóng 4 cánh xoay', 'Ngôi sao 5 cánh đều', 'Quạt 3 cánh xoay', 'Chữ Z'], answer: 1 },
-    { type: 'mc', part: 'hinh', topic: 'Câu 19', q: 'Trong các chữ cái in hoa A, M, N, H, chữ cái nào KHÔNG có trục đối xứng?',
-      options: ['Chữ A', 'Chữ M', 'Chữ N', 'Chữ H'], answer: 2 },
-    { type: 'mc', part: 'hinh', topic: 'Câu 20', q: 'Trong các biển báo giao thông sau, biển báo nào CÓ tâm đối xứng?',
-      options: ['Biển tam giác đều có dấu "!"', 'Biển hình tròn tô kín một màu', 'Biển hình vuông có mũi tên chỉ lên', 'Biển hình tròn có mũi tên gấp khúc'], answer: 1 },
-    { type: 'mc', part: 'hinh', topic: 'Câu 21', q: 'Trong các họa tiết sau, hình nào KHÔNG có tâm đối xứng?',
-      options: ['Chong chóng 4 cánh', 'Bông hoa 6 cánh đều', 'Ngôi sao 5 cánh', 'Hình vuông có hình thoi và hình tròn ở giữa'], answer: 2 },
-    { type: 'mc', part: 'hinh', topic: 'Câu 22', q: 'Trong các chữ cái in hoa A, M, S, T, chữ cái nào CÓ tâm đối xứng?',
-      options: ['Chữ A', 'Chữ M', 'Chữ S', 'Chữ T'], answer: 2 },
+    { type: 'mc', part: 'hinh', topic: 'Câu 17', q: 'Trong các biển báo giao thông dưới đây, biển báo nào KHÔNG có trục đối xứng?',
+      figs: H4([F.bienCamNguocChieu(), F.bienNguyHiem(), F.bienRe(), F.bienMotChieu()]),
+      options: HINH, fixed: true, answer: 2, explain: 'Biển có mũi tên gấp khúc rẽ sang một bên không gấp đôi trùng khít được.' },
+    { type: 'mc', part: 'hinh', topic: 'Câu 18', q: 'Trong các hình ảnh thực tế dưới đây, hình nào CÓ trục đối xứng?',
+      figs: H4([F.chongChong(), F.ngoiSao(), F.quat3Canh(), F.chuZ()]),
+      options: HINH, fixed: true, answer: 1, explain: 'Ngôi sao 5 cánh đều có 5 trục đối xứng. Chong chóng, quạt 3 cánh và chữ Z chỉ "xoay" trùng, không gấp đôi trùng khít.' },
+    { type: 'mc', part: 'hinh', topic: 'Câu 19', q: 'Trong các chữ cái in hoa dưới đây, chữ cái nào KHÔNG có trục đối xứng?',
+      figs: H4([F.chu('A'), F.chu('M'), F.chu('N'), F.chu('H')]),
+      options: ['Hình 1 (chữ A)', 'Hình 2 (chữ M)', 'Hình 3 (chữ N)', 'Hình 4 (chữ H)'], fixed: true, answer: 2 },
+    { type: 'mc', part: 'hinh', topic: 'Câu 20', q: 'Trong các biển báo giao thông dưới đây, biển báo nào CÓ tâm đối xứng?',
+      figs: H4([F.bienNguyHiem(), F.bienTronDac(), F.bienMotChieu(), F.bienRe()]),
+      options: HINH, fixed: true, answer: 1, explain: 'Hình tròn tô kín một màu có tâm đối xứng là tâm hình tròn.' },
+    { type: 'mc', part: 'hinh', topic: 'Câu 21', q: 'Trong các họa tiết và biểu tượng thực tế dưới đây, hình nào KHÔNG có tâm đối xứng?',
+      figs: H4([F.chongChong(), F.bongHoa(), F.ngoiSao(), F.vuongThoiTron()]),
+      options: HINH, fixed: true, answer: 2, explain: 'Ngôi sao 5 cánh quay nửa vòng thì cánh hướng lên sẽ chỉ xuống, không trùng hình cũ.' },
+    { type: 'mc', part: 'hinh', topic: 'Câu 22', q: 'Trong các chữ cái in hoa dưới đây, chữ cái nào CÓ tâm đối xứng?',
+      figs: H4([F.chu('A'), F.chu('M'), F.chu('S'), F.chu('T')]),
+      options: ['Hình 1 (chữ A)', 'Hình 2 (chữ M)', 'Hình 3 (chữ S)', 'Hình 4 (chữ T)'], fixed: true, answer: 2 },
     { type: 'mc', part: 'hinh', topic: 'Câu 23', q: 'Hình vuông có bao nhiêu trục đối xứng?',
-      options: ['1', '2', '3', '4'], answer: 3 },
+      figs: [{ label: 'Hình vuông IJKL', svg: F.hinhVuong() }],
+      options: ['1', '2', '3', '4'], answer: 3, explain: '2 đường chéo và 2 đường nối trung điểm các cạnh đối.' },
     { type: 'mc', part: 'hinh', topic: 'Câu 24', q: 'Trong các chữ cái in hoa H, A, M, T, chữ cái nào có tâm đối xứng?',
-      options: ['Chữ H', 'Chữ A', 'Chữ M', 'Chữ T'], answer: 0 },
+      figs: H4([F.chu('H'), F.chu('A'), F.chu('M'), F.chu('T')]),
+      options: ['Chữ H', 'Chữ A', 'Chữ M', 'Chữ T'], fixed: true, answer: 0 },
 
     // ================= ĐỀ THAM KHẢO – TRẮC NGHIỆM =================
     { type: 'mc', part: 'so', topic: 'Đề tham khảo – Câu 1', q: 'Cho tập hợp B = {x ∈ ℕ* | x ≤ 5}. Khẳng định nào sau đây là SAI?',
@@ -109,12 +123,18 @@ window.SUBJECTS.push({
       options: ['23', '27', '1', '33'], answer: 0 },
     { type: 'mc', part: 'so', topic: 'Đề tham khảo – Câu 7', q: 'Nhiệt độ trong ngăn đá của một tủ lạnh là 18°C dưới 0°C. Số nguyên biểu thị nhiệt độ đó là:',
       options: ['18', '0', '−18', '−81'], answer: 2 },
-    { type: 'mc', part: 'hinh', topic: 'Đề tham khảo – Câu 9', q: 'Trong các hình: hình bình hành ABCD, tam giác MNP có 3 cạnh bằng nhau, hình chữ nhật EFGH, hình tròn tâm O — hình nào là tam giác đều?',
-      options: ['Hình bình hành ABCD', 'Tam giác MNP', 'Hình chữ nhật EFGH', 'Hình tròn tâm O'], answer: 1 },
+    { type: 'mc', part: 'hinh', topic: 'Đề tham khảo – Câu 9', q: 'Hình nào là hình tam giác đều trong các hình sau?',
+      figs: H4([F.binhHanh(), F.tamGiacDeu(), F.chuNhat(), F.hinhTron()]),
+      options: HINH, fixed: true, answer: 1 },
+    { type: 'mc', part: 'hinh', topic: 'Đề tham khảo – Câu 10', q: 'Trong các họa tiết và biểu tượng thực tế dưới đây, hình nào KHÔNG có trục đối xứng?',
+      figs: H4([F.chongChong(), F.bongHoa(), F.ngoiSao(), F.vuongThoiTron()]),
+      options: HINH, fixed: true, answer: 0, explain: 'Chong chóng chỉ "xoay" trùng, không gấp đôi trùng khít được.' },
     { type: 'mc', part: 'hinh', topic: 'Đề tham khảo – Câu 11', q: 'Hình nào sau đây KHÔNG có tâm đối xứng?',
-      options: ['Hình bình hành', 'Tam giác đều', 'Hình chữ nhật', 'Hình tròn'], answer: 1 },
+      figs: H4([F.binhHanh(), F.tamGiacDeu(), F.chuNhat(), F.hinhTron()]),
+      options: HINH, fixed: true, answer: 1, explain: 'Tam giác đều có 3 trục đối xứng nhưng không có tâm đối xứng.' },
     { type: 'mc', part: 'hinh', topic: 'Đề tham khảo – Câu 12', q: 'Hình nào sau đây KHÔNG có trục đối xứng?',
-      options: ['Hình thang cân', 'Hình thoi', 'Hình bình hành', 'Hình vuông'], answer: 2 },
+      figs: H4([F.thangCan(), F.hinhThoi(), F.binhHanhEFGH(), F.hinhVuong()]),
+      options: HINH, fixed: true, answer: 2, explain: 'Hình bình hành có tâm đối xứng nhưng không có trục đối xứng.' },
 
     // ================= PHẦN III. TỰ LUẬN (chuyển thành trắc nghiệm) =================
     // Dạng 1: Thực hiện phép tính với số tự nhiên

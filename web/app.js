@@ -27,6 +27,11 @@
     if (it.chosen == null) return false;
     return it.q.type === 'tf' ? it.chosen === it.q.answer : it.order[it.chosen] === it.q.answer;
   }
+  // Hình vẽ của câu hỏi (SVG tạo sẵn trong data/figs.js)
+  function figsHtml(q) {
+    if (!q.figs) return '';
+    return q.figs.map((f) => `<figure><div class="fig">${f.svg}</div><figcaption>${esc(f.label)}</figcaption></figure>`).join('');
+  }
   function correctText(q) {
     return q.type === 'tf' ? (q.answer ? 'Đúng' : 'Sai') : q.options[q.answer];
   }
@@ -110,6 +115,8 @@
     $('q-text').innerHTML = q.type === 'tf'
       ? `<span class="tf-label">Nhận định sau Đúng hay Sai?</span>${esc(q.q)}`
       : esc(q.q);
+
+    $('q-figs').innerHTML = figsHtml(q);
 
     const box = $('q-options');
     box.innerHTML = '';
@@ -211,6 +218,7 @@
     $('r-wrong').innerHTML = wrong.map((it) => `
       <div class="wrong-item">
         <div><b>${esc(it.q.q)}</b></div>
+        ${it.q.figs ? `<div class="figs small">${figsHtml(it.q)}</div>` : ''}
         <div class="ans-bad">Em chọn: ${esc(chosenText(it))}</div>
         <div class="ans-ok">Đáp án đúng: ${esc(correctText(it.q))}</div>
         ${it.q.explain ? `<div class="muted">💡 ${esc(it.q.explain)}</div>` : ''}

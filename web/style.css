@@ -71,6 +71,16 @@ button:disabled { opacity: .45; cursor: default; }
 #q-text { font-size: 20px; line-height: 1.45; margin: 0 0 18px; }
 .tf-label { display: block; font-size: 14px; color: #66788a; font-weight: 500; margin-bottom: 6px; }
 
+.figs { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 18px; }
+.figs:empty { display: none; }
+.figs figure { margin: 0; text-align: center; }
+.figs .fig { width: 120px; height: 120px; background: #fff; border: 1px solid #e3e8ef; border-radius: 8px; padding: 6px; }
+.figs .fig svg { width: 100%; height: 100%; display: block; }
+.figs figcaption { font-size: 14px; color: #66788a; margin-top: 4px; }
+.figs.small { margin: 8px 0; }
+.figs.small .fig { width: 70px; height: 70px; padding: 3px; }
+.figs.small figcaption { font-size: 12px; }
+
 #q-options { display: flex; flex-direction: column; gap: 10px; }
 #q-options.tf { flex-direction: row; }
 #q-options.tf .opt { flex: 1; justify-content: center; font-weight: 600; }
