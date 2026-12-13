@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiểm tra học kỳ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Ôn tập kiểm tra học kỳ</h1>
+  <nav id="tabs"></nav>
+</header>
+
+<main>
+  <!-- Màn hình chọn đề -->
+  <section id="setup" class="card">
+    <h2 id="setup-title"></h2>
+    <p class="muted" id="setup-count"></p>
+
+    <div class="field">
+      <label>Số câu</label>
+      <div class="chips" id="opt-num">
+        <button data-v="10">10</button>
+        <button data-v="20" class="on">20</button>
+        <button data-v="40">40</button>
+        <button data-v="999">Tất cả</button>
+      </div>
+    </div>
+    <button id="btn-start" class="primary big">Bắt đầu</button>
+
+    <div id="history"></div>
+  </section>
+
+  <!-- Màn hình làm bài -->
+  <section id="quiz" class="card hidden">
+    <div class="quiz-top">
+      <span id="q-index"></span>
+      <span id="q-topic" class="tag"></span>
+      <span id="q-score"></span>
+    </div>
+    <div class="progress"><div id="q-progress"></div></div>
+    <h3 id="q-text"></h3>
+    <div id="q-options"></div>
+    <div id="q-feedback" class="hidden"></div>
+    <div class="quiz-nav">
+      <button id="btn-prev">← Câu trước</button>
+      <button id="btn-next" class="primary">Câu tiếp →</button>
+      <button id="btn-submit" class="danger hidden">Nộp bài</button>
+    </div>
+    <div id="palette"></div>
+    <button id="btn-quit" class="link">Thoát về trang chọn đề</button>
+  </section>
+
+  <!-- Màn hình kết quả -->
+  <section id="result" class="card hidden">
+    <h2>Kết quả</h2>
+    <div id="r-score" class="score"></div>
+    <div id="r-detail" class="muted"></div>
+    <div class="quiz-nav">
+      <button id="btn-retry-wrong" class="primary">Làm lại các câu sai</button>
+      <button id="btn-new">Làm bài mới</button>
+    </div>
+    <h3 id="r-wrong-title">Các câu cần xem lại</h3>
+    <div id="r-wrong"></div>
+  </section>
+</main>
+
+<script src="data/ls-dl.js"></script>
+<script src="data/cong-nghe.js"></script>
+<script src="data/tin-hoc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
