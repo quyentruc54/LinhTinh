@@ -27,17 +27,44 @@
     if (it.chosen == null) return false;
     return it.q.type === 'tf' ? it.chosen === it.q.answer : it.order[it.chosen] === it.q.answer;
   }
-  // Hình vẽ của câu hỏi (SVG tạo sẵn trong data/figs.js)
-  function figsHtml(q) {
-    if (!q.figs) return '';
-    return q.figs.map((f) => `<figure><div class="fig">${f.svg}</div><figcaption>${esc(f.label)}</figcaption></figure>`).join('');
+  // Đáp án kiểu "Tất cả đều đúng" luôn giữ nguyên vị trí khi trộn
+  const PINNED = /^tất cả (đều|các ý|các đáp án)|^cả [a-d] và|^không có đáp án/i;
+  function makeOrder(q) {
+    const idx = q.options.map((_, i) => i);
+    const free = shuffle(idx.filter((i) => !PINNED.test(q.options[i])));
+    return idx.map((i) => (PINNED.test(q.options[i]) ? i : free.shift()));
   }
-  function correctText(q) {
-    return q.type === 'tf' ? (q.answer ? 'Đúng' : 'Sai') : q.options[q.answer];
+  // Câu có hình đi kèm từng đáp án (số hình = số đáp án): hình được trộn theo đáp án
+  function figsLinked(q) {
+    return q.type === 'mc' && q.figs && q.figs.length === q.options.length;
+  }
+  const HINH_RE = /^Hình \d+/;
+  // Nội dung đáp án ở vị trí hiển thị pos (đánh số lại "Hình n" theo thứ tự mới)
+  function optText(it, pos) {
+    const t = it.q.options[it.order[pos]];
+    return figsLinked(it.q) && HINH_RE.test(t) ? t.replace(HINH_RE, 'Hình ' + (pos + 1)) : t;
+  }
+  // Hình vẽ của câu hỏi (SVG tạo sẵn trong data/figs.js)
+  function figsHtml(it) {
+    const q = it.q;
+    if (!q.figs) return '';
+    const list = figsLinked(q) && it.order
+      ? it.order.map((oi, pos) => {
+          const f = q.figs[oi];
+          return { svg: f.svg, label: HINH_RE.test(f.label) ? f.label.replace(HINH_RE, 'Hình ' + (pos + 1)) : f.label };
+        })
+      : q.figs;
+    return list.map((f) => `<figure><div class="fig">${f.svg}</div><figcaption>${esc(f.label)}</figcaption></figure>`).join('');
+  }
+  function correctText(it) {
+    const q = it.q;
+    if (q.type === 'tf') return q.answer ? 'Đúng' : 'Sai';
+    const pos = it.order.indexOf(q.answer);
+    return KEYS[pos] + '. ' + optText(it, pos);
   }
   function chosenText(it) {
     if (it.chosen == null) return '(bỏ trống)';
-    return it.q.type === 'tf' ? (it.chosen ? 'Đúng' : 'Sai') : it.q.options[it.order[it.chosen]];
+    return it.q.type === 'tf' ? (it.chosen ? 'Đúng' : 'Sai') : KEYS[it.chosen] + '. ' + optText(it, it.chosen);
   }
 
   // ---------- Tabs ----------
@@ -85,7 +112,7 @@
     quiz = {
       items: questions.map((q) => ({
         q,
-        order: q.type === 'mc' ? (q.fixed ? q.options.map((_, i) => i) : shuffle(q.options.map((_, i) => i))) : null,
+        order: q.type === 'mc' ? makeOrder(q) : null,
         chosen: null,
       })),
       cur: 0,
@@ -116,14 +143,14 @@
       ? `<span class="tf-label">Nhận định sau Đúng hay Sai?</span>${esc(q.q)}`
       : esc(q.q);
 
-    $('q-figs').innerHTML = figsHtml(q);
+    $('q-figs').innerHTML = figsHtml(it);
 
     const box = $('q-options');
     box.innerHTML = '';
     box.className = q.type === 'tf' ? 'tf' : '';
     const choices = q.type === 'tf'
       ? [[true, 'Đúng'], [false, 'Sai']]
-      : it.order.map((oi, i) => [i, q.options[oi]]);
+      : it.order.map((oi, i) => [i, optText(it, i)]);
 
     choices.forEach(([val, text], i) => {
       const b = document.createElement('button');
@@ -144,7 +171,7 @@
     if (reveal) {
       const ok = isCorrect(it);
       fb.className = ok ? 'ok' : 'bad';
-      fb.innerHTML = (ok ? '✔ Chính xác!' : `✘ Chưa đúng. Đáp án: <b>${esc(correctText(q))}</b>`) +
+      fb.innerHTML = (ok ? '✔ Chính xác!' : `✘ Chưa đúng. Đáp án: <b>${esc(correctText(it))}</b>`) +
         (q.explain ? `<br>💡 ${esc(q.explain)}` : '');
     } else fb.className = 'hidden';
 
@@ -218,9 +245,9 @@
     $('r-wrong').innerHTML = wrong.map((it) => `
       <div class="wrong-item">
         <div><b>${esc(it.q.q)}</b></div>
-        ${it.q.figs ? `<div class="figs small">${figsHtml(it.q)}</div>` : ''}
+        ${it.q.figs ? `<div class="figs small">${figsHtml(it)}</div>` : ''}
         <div class="ans-bad">Em chọn: ${esc(chosenText(it))}</div>
-        <div class="ans-ok">Đáp án đúng: ${esc(correctText(it.q))}</div>
+        <div class="ans-ok">Đáp án đúng: ${esc(correctText(it))}</div>
         ${it.q.explain ? `<div class="muted">💡 ${esc(it.q.explain)}</div>` : ''}
       </div>`).join('');
     $('btn-retry-wrong').onclick = () => startQuiz(shuffle(wrong.map((x) => x.q)));
